@@ -1,0 +1,568 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HabitFlow — My Habits</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f7179d3cda27ee2f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-violet': '#7257E8',
+        'soft-off-white': '#F8F9FC',
+        'soft-lavender': '#F4EEFF',
+        'lavender-tint': '#E6DEFF',
+        'primary': '#593BCE',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#7257E8',
+        'on-primary-container': '#F9F3FF',
+        'secondary': '#605693',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6DEFF',
+        'on-secondary-container': '#312761',
+        'tertiary': '#854800',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEE2',
+        'on-tertiary-container': '#4C2700',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFAE6',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'background': '#F8F9FC',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FC',
+        'surface-dim': '#E2E8F4',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F5FA',
+        'surface-container': '#ECEFF7',
+        'surface-container-high': '#E5E9F4',
+        'surface-container-highest': '#DCE2F0',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E6E0F3',
+        'on-surface-variant': '#484554',
+        'outline': '#797586',
+        'outline-variant': '#E2E5F0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#CABEFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Sidebar (Desktop) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant justify-between">
+      <div class="p-6 flex flex-col gap-8">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-primary-container flex items-center justify-center shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 13.5C6.5 13.5 7.5 17 10 17C12.5 17 14 7 16.5 7C18.5 7 19.5 11 20.5 11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">HabitFlow</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1.5">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../my-habits/MyHabits.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-soft-lavender text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">checklist</span>
+            <span data-design-text-token="label-lg">My Habits</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="../calendar/Calendar.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+            <span data-design-text-token="label-lg">Calendar</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant">
+        <a href="../settings/Settings.html" class="flex items-center gap-3 p-2 rounded-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5vITg7_5WYuheMEVouYMP_VSuyEgpaLOtFQtc5cxq46KTb7F9623-UuDL1qN4swWu_XSpEEzXUc7j1-cCiU5k6jIHD9lrXnIRjxRSB_p-9vsYESH-ZOeNaZR80xGnu7bhXw9ij4Yk3tmS-N456--r1A3YA96EhjGReWo0MnSJb_CiFwpUw8eGa7_IqW2BAOIazb1j4U9PkqPmtcRaHBr5uXRxpPsfm6dapngAc4uGucPzmQ" alt="Alex Morgan" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="a9a7f0d1c18b299a===../../images/avatar_alex.jpg">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Alex Morgan</p>
+            <p class="text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Pro Plan</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+      <div class="fixed inset-0 bg-inverse-surface/40" onclick="toggleDrawer(false)"></div>
+      <div class="relative w-64 max-w-full min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-6 z-10">
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-sm text-on-surface">HabitFlow</span>
+            <button type="button" onclick="toggleDrawer(false)" aria-label="Close menu" class="p-1.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-1.5">
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span>
+            </a>
+            <a href="../my-habits/MyHabits.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-soft-lavender text-primary font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]">checklist</span><span>My Habits</span>
+            </a>
+            <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Analytics</span>
+            </a>
+            <a href="../calendar/Calendar.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]">calendar_month</span><span>Calendar</span>
+            </a>
+            <a href="../settings/Settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg">
+              <span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span>
+            </a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest/95 border-b border-outline-variant px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleDrawer(true)" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Good morning, Alex!</p>
+            <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Friday, December 4, 2026</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-soft-lavender hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+          </button>
+          <a href="../settings/Settings.html" class="flex items-center gap-2.5 pl-1">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5vITg7_5WYuheMEVouYMP_VSuyEgpaLOtFQtc5cxq46KTb7F9623-UuDL1qN4swWu_XSpEEzXUc7j1-cCiU5k6jIHD9lrXnIRjxRSB_p-9vsYESH-ZOeNaZR80xGnu7bhXw9ij4Yk3tmS-N456--r1A3YA96EhjGReWo0MnSJb_CiFwpUw8eGa7_IqW2BAOIazb1j4U9PkqPmtcRaHBr5uXRxpPsfm6dapngAc4uGucPzmQ" alt="Alex Morgan avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-stitch-original-src="a9a7f0d1c18b299a===../../images/avatar_alex.jpg">
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-6 lg:px-8 py-6 lg:py-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Page Header -->
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">My Habits</h1>
+            <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Organize, filter, and refine your daily routines.</p>
+          </div>
+          <a href="../add-edit-habit/AddEditHabit.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change shrink-0 self-start sm:self-auto">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Add New Habit</span>
+          </a>
+        </section>
+
+        <!-- Filter & Search Bar -->
+        <section class="rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm p-4 flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Status Tabs -->
+            <div class="inline-flex p-1 rounded-md bg-surface-container-low border border-outline-variant self-start" role="tablist" aria-label="Habit status filter">
+              <button type="button" data-status="all" onclick="setStatusFilter(&#39;all&#39;, this)" class="status-tab px-4 py-1.5 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition-colors duration-state-change">All (8)</button>
+              <button type="button" data-status="active" onclick="setStatusFilter(&#39;active&#39;, this)" class="status-tab px-4 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Active (3)</button>
+              <button type="button" data-status="completed" onclick="setStatusFilter(&#39;completed&#39;, this)" class="status-tab px-4 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">Completed (5)</button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative flex items-center w-full md:w-72">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-outline absolute left-3.5 pointer-events-none">search</span>
+              <input id="habit-search" type="search" oninput="applyFilters()" placeholder="Search habits..." class="w-full pl-10 pr-3.5 py-2 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </div>
+          </div>
+
+          <!-- Category Pills -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-category="all" onclick="setCategoryFilter(&#39;all&#39;, this)" class="cat-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md">All Categories</button>
+            <button type="button" data-category="Health" onclick="setCategoryFilter(&#39;Health&#39;, this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-soft-lavender hover:text-primary font-label text-label-md">Health</button>
+            <button type="button" data-category="Mindfulness" onclick="setCategoryFilter(&#39;Mindfulness&#39;, this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-soft-lavender hover:text-primary font-label text-label-md">Mindfulness</button>
+            <button type="button" data-category="Learning" onclick="setCategoryFilter(&#39;Learning&#39;, this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-soft-lavender hover:text-primary font-label text-label-md">Learning</button>
+            <button type="button" data-category="Career" onclick="setCategoryFilter(&#39;Career&#39;, this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-soft-lavender hover:text-primary font-label text-label-md">Career</button>
+            <button type="button" data-category="Nutrition" onclick="setCategoryFilter(&#39;Nutrition&#39;, this)" class="cat-pill px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-soft-lavender hover:text-primary font-label text-label-md">Nutrition</button>
+          </div>
+        </section>
+
+        <!-- Habit Cards Grid -->
+        <section id="habits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+          <!-- Card 1 -->
+          <article data-status="completed" data-category="Health" data-name="Morning Workout" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="habit-card p-5 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md bg-soft-lavender text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">fitness_center</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Morning Workout</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Health • Daily</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Done</span>
+              </header>
+              <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">30 minutes of strength or cardio training before breakfast.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-primary tabular-nums flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>12 day streak
+              </span>
+              <div class="flex items-center gap-1">
+                <a href="../add-edit-habit/AddEditHabit.html" aria-label="Edit Morning Workout" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                <button type="button" onclick="deleteCard(this)" aria-label="Delete Morning Workout" class="p-2 rounded-sm text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Card 2 -->
+          <article data-status="completed" data-category="Learning" data-name="Read 20 Pages" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="habit-card p-5 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md bg-soft-lavender text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">menu_book</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Read 20 Pages</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Learning • Daily</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Done</span>
+              </header>
+              <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Non-fiction or technical reading without phone distractions.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-primary tabular-nums flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>9 day streak
+              </span>
+              <div class="flex items-center gap-1">
+                <a href="../add-edit-habit/AddEditHabit.html" aria-label="Edit Read 20 Pages" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                <button type="button" onclick="deleteCard(this)" aria-label="Delete Read 20 Pages" class="p-2 rounded-sm text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Card 3 -->
+          <article data-status="completed" data-category="Health" data-name="Drink 3L Water" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="habit-card p-5 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md bg-soft-lavender text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">water_drop</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Drink 3L Water</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Health • Daily</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Done</span>
+              </header>
+              <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Stay hydrated with 3 liters of water throughout the workday.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-primary tabular-nums flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>15 day streak
+              </span>
+              <div class="flex items-center gap-1">
+                <a href="../add-edit-habit/AddEditHabit.html" aria-label="Edit Drink 3L Water" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                <button type="button" onclick="deleteCard(this)" aria-label="Delete Drink 3L Water" class="p-2 rounded-sm text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Card 4 -->
+          <article data-status="completed" data-category="Mindfulness" data-name="Meditation" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="habit-card p-5 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md bg-soft-lavender text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">self_improvement</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Meditation</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mindfulness • Daily</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Done</span>
+              </header>
+              <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">10 minutes of guided breathwork before opening email.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-primary tabular-nums flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>7 day streak
+              </span>
+              <div class="flex items-center gap-1">
+                <a href="../add-edit-habit/AddEditHabit.html" aria-label="Edit Meditation" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                <button type="button" onclick="deleteCard(this)" aria-label="Delete Meditation" class="p-2 rounded-sm text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Card 5 -->
+          <article data-status="completed" data-category="Career" data-name="Study Programming" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="habit-card p-5 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md bg-soft-lavender text-primary flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">code</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Study Programming</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Career • Mon–Fri</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Done</span>
+              </header>
+              <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">45 minutes of focused systems design and TypeScript practice.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-primary tabular-nums flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>11 day streak
+              </span>
+              <div class="flex items-center gap-1">
+                <a href="../add-edit-habit/AddEditHabit.html" aria-label="Edit Study Programming" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                <button type="button" onclick="deleteCard(this)" aria-label="Delete Study Programming" class="p-2 rounded-sm text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Card 6 -->
+          <article data-status="active" data-category="Health" data-name="Sleep Before 11 PM" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="habit-card p-5 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">bedtime</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sleep Before 11 PM</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Health • Daily</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-soft-lavender text-primary font-label text-label-sm">Pending</span>
+              </header>
+              <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Screens off by 10:30 PM to get a full 8 hours of rest.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-on-surface-variant tabular-nums flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>4 day streak
+              </span>
+              <div class="flex items-center gap-1">
+                <a href="../add-edit-habit/AddEditHabit.html" aria-label="Edit Sleep Before 11 PM" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                <button type="button" onclick="deleteCard(this)" aria-label="Delete Sleep Before 11 PM" class="p-2 rounded-sm text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Card 7 -->
+          <article data-status="active" data-category="Mindfulness" data-name="Journal 3 Gratitudes" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="habit-card p-5 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">edit_note</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Journal 3 Gratitudes</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Mindfulness • Daily</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-soft-lavender text-primary font-label text-label-sm">Pending</span>
+              </header>
+              <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Write down three highlights from the day before bed.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-on-surface-variant tabular-nums flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>6 day streak
+              </span>
+              <div class="flex items-center gap-1">
+                <a href="../add-edit-habit/AddEditHabit.html" aria-label="Edit Journal 3 Gratitudes" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                <button type="button" onclick="deleteCard(this)" aria-label="Delete Journal 3 Gratitudes" class="p-2 rounded-sm text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </footer>
+          </article>
+
+          <!-- Card 8 -->
+          <article data-status="active" data-category="Nutrition" data-name="Zero Sugar After 6 PM" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="habit-card p-5 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm flex flex-col justify-between gap-4 h-full">
+            <div class="flex flex-col gap-3">
+              <header class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="w-11 h-11 rounded-md bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]">nutrition</span>
+                  </span>
+                  <div>
+                    <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Zero Sugar After 6 PM</h2>
+                    <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Nutrition • Daily</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-soft-lavender text-primary font-label text-label-sm">Pending</span>
+              </header>
+              <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Avoid added sugars and late snacks in the evening.</p>
+            </div>
+            <footer class="pt-3 border-t border-outline-variant flex items-center justify-between">
+              <span class="font-mono text-mono-md text-on-surface-variant tabular-nums flex items-center gap-1">
+                <span class="material-symbols-outlined text-[16px]">local_fire_department</span>3 day streak
+              </span>
+              <div class="flex items-center gap-1">
+                <a href="../add-edit-habit/AddEditHabit.html" aria-label="Edit Zero Sugar After 6 PM" class="p-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low hover:text-primary"><span class="material-symbols-outlined text-[18px]">edit</span></a>
+                <button type="button" onclick="deleteCard(this)" aria-label="Delete Zero Sugar After 6 PM" class="p-2 rounded-sm text-on-surface-variant hover:bg-error-container hover:text-error"><span class="material-symbols-outlined text-[18px]">delete</span></button>
+              </div>
+            </footer>
+          </article>
+        </section>
+
+        <!-- Empty State (Shown when search/filter returns 0 matches) -->
+        <section id="empty-state" class="hidden rounded-lg bg-surface-container-lowest border border-outline-variant p-12 text-center flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-soft-lavender text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[28px]">search_off</span>
+          </div>
+          <div class="flex flex-col gap-1 max-w-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface">No matching habits</h2>
+            <p class="text-body-md text-on-surface-variant">Try adjusting your search query or clearing the category filter.</p>
+          </div>
+          <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Clear Filters</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    var currentStatus = 'all';
+    var currentCategory = 'all';
+
+    function toggleDrawer(open) {
+      document.getElementById('mobile-drawer').classList.toggle('hidden', !open);
+    }
+
+    function setStatusFilter(status, btn) {
+      currentStatus = status;
+      document.querySelectorAll('.status-tab').forEach(function(t) {
+        t.className = 'status-tab px-4 py-1.5 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg transition-colors duration-state-change';
+      });
+      btn.className = 'status-tab px-4 py-1.5 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg transition-colors duration-state-change';
+      applyFilters();
+    }
+
+    function setCategoryFilter(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.cat-pill').forEach(function(p) {
+        p.className = 'cat-pill px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-soft-lavender hover:text-primary font-label text-label-md';
+      });
+      btn.className = 'cat-pill px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md';
+      applyFilters();
+    }
+
+    function applyFilters() {
+      var q = (document.getElementById('habit-search').value || '').toLowerCase();
+      var cards = document.querySelectorAll('.habit-card');
+      var visible = 0;
+      cards.forEach(function(card) {
+        var matchStatus = currentStatus === 'all' || card.getAttribute('data-status') === currentStatus;
+        var matchCat = currentCategory === 'all' || card.getAttribute('data-category') === currentCategory;
+        var matchName = card.getAttribute('data-name').toLowerCase().indexOf(q) !== -1;
+        var show = matchStatus && matchCat && matchName;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      document.getElementById('empty-state').classList.toggle('hidden', visible > 0);
+      document.getElementById('habits-grid').classList.toggle('hidden', visible === 0);
+    }
+
+    function resetFilters() {
+      document.getElementById('habit-search').value = '';
+      currentStatus = 'all';
+      currentCategory = 'all';
+      applyFilters();
+    }
+
+    function deleteCard(btn) {
+      var card = btn.closest('.habit-card');
+      if (card) card.remove();
+      applyFilters();
+    }
+  </script>
+
+
+</body></html>

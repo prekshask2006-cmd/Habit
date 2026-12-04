@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HabitFlow — Calendar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f7179d3cda27ee2f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-violet': '#7257E8',
+        'soft-off-white': '#F8F9FC',
+        'soft-lavender': '#F4EEFF',
+        'lavender-tint': '#E6DEFF',
+        'primary': '#593BCE',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#7257E8',
+        'on-primary-container': '#F9F3FF',
+        'secondary': '#605693',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6DEFF',
+        'on-secondary-container': '#312761',
+        'tertiary': '#854800',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEE2',
+        'on-tertiary-container': '#4C2700',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFAE6',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'background': '#F8F9FC',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FC',
+        'surface-dim': '#E2E8F4',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F5FA',
+        'surface-container': '#ECEFF7',
+        'surface-container-high': '#E5E9F4',
+        'surface-container-highest': '#DCE2F0',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E6E0F3',
+        'on-surface-variant': '#484554',
+        'outline': '#797586',
+        'outline-variant': '#E2E5F0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#CABEFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Persistent Sidebar (Desktop) -->
+    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:shrink-0 min-h-screen bg-surface-container-lowest border-r border-outline-variant justify-between">
+      <div class="p-6 flex flex-col gap-8">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-primary-container flex items-center justify-center shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 13.5C6.5 13.5 7.5 17 10 17C12.5 17 14 7 16.5 7C18.5 7 19.5 11 20.5 11" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <span class="font-headline text-headline-sm text-on-surface tracking-tight" data-design-text-token="headline-sm">HabitFlow</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="flex flex-col gap-1.5">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../my-habits/MyHabits.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">checklist</span>
+            <span data-design-text-token="label-lg">My Habits</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">bar_chart</span>
+            <span data-design-text-token="label-lg">Analytics</span>
+          </a>
+          <a href="../calendar/Calendar.html" aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-soft-lavender text-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_month</span>
+            <span data-design-text-token="label-lg">Calendar</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-outline-variant">
+        <a href="../settings/Settings.html" class="flex items-center gap-3 p-2 rounded-md hover:bg-surface-container-low transition-colors duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5vITg7_5WYuheMEVouYMP_VSuyEgpaLOtFQtc5cxq46KTb7F9623-UuDL1qN4swWu_XSpEEzXUc7j1-cCiU5k6jIHD9lrXnIRjxRSB_p-9vsYESH-ZOeNaZR80xGnu7bhXw9ij4Yk3tmS-N456--r1A3YA96EhjGReWo0MnSJb_CiFwpUw8eGa7_IqW2BAOIazb1j4U9PkqPmtcRaHBr5uXRxpPsfm6dapngAc4uGucPzmQ" alt="Alex Morgan" class="w-9 h-9 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="a9a7f0d1c18b299a===../../images/avatar_alex.jpg">
+          <div class="min-w-0 flex-1">
+            <p class="font-label text-label-lg text-on-surface truncate" data-design-text-token="label-lg">Alex Morgan</p>
+            <p class="text-body-sm text-on-surface-variant truncate" data-design-text-token="body-sm">Pro Plan</p>
+          </div>
+          <span class="material-symbols-outlined text-[18px] text-outline">chevron_right</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 z-50 hidden lg:hidden">
+      <div class="fixed inset-0 bg-inverse-surface/40" onclick="toggleDrawer(false)"></div>
+      <div class="relative w-64 max-w-full min-h-screen bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between p-6 z-10">
+        <div class="flex flex-col gap-6">
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-headline-sm text-on-surface">HabitFlow</span>
+            <button type="button" onclick="toggleDrawer(false)" aria-label="Close menu" class="p-1.5 rounded-sm text-on-surface-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <nav class="flex flex-col gap-1.5">
+            <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a>
+            <a href="../my-habits/MyHabits.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">checklist</span><span>My Habits</span></a>
+            <a href="../analytics/Analytics.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Analytics</span></a>
+            <a href="../calendar/Calendar.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-soft-lavender text-primary font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">calendar_month</span><span>Calendar</span></a>
+            <a href="../settings/Settings.html" class="flex items-center gap-3 px-3.5 py-2.5 rounded-md text-on-surface-variant hover:bg-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="sticky top-0 z-30 bg-surface-container-lowest/95 border-b border-outline-variant px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="toggleDrawer(true)" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]">menu</span>
+          </button>
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Good morning, Alex!</p>
+            <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Friday, December 4, 2026</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-soft-lavender hover:text-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary-container"></span>
+          </button>
+          <a href="../settings/Settings.html" class="flex items-center gap-2.5 pl-1">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5vITg7_5WYuheMEVouYMP_VSuyEgpaLOtFQtc5cxq46KTb7F9623-UuDL1qN4swWu_XSpEEzXUc7j1-cCiU5k6jIHD9lrXnIRjxRSB_p-9vsYESH-ZOeNaZR80xGnu7bhXw9ij4Yk3tmS-N456--r1A3YA96EhjGReWo0MnSJb_CiFwpUw8eGa7_IqW2BAOIazb1j4U9PkqPmtcRaHBr5uXRxpPsfm6dapngAc4uGucPzmQ" alt="Alex Morgan avatar" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-stitch-original-src="a9a7f0d1c18b299a===../../images/avatar_alex.jpg">
+          </a>
+        </div>
+      </header>
+
+      <main class="flex-1 px-6 lg:px-8 py-6 lg:py-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <section class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Calendar</h1>
+            <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Inspect your monthly consistency and daily habit logs.</p>
+          </div>
+
+          <div class="flex items-center gap-4 text-label-md text-on-surface-variant">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-primary"></span>All Completed</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-lavender-tint border border-primary"></span>Partial</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-surface-container-high"></span>Upcoming</span>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+          <!-- Monthly Calendar Card -->
+          <div class="xl:col-span-8 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm p-6 flex flex-col gap-5">
+            <div class="flex items-center justify-between">
+              <h2 id="month-label" class="font-headline text-headline-md text-on-surface">December 2026</h2>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="changeMonth(-1)" aria-label="Previous month" class="w-9 h-9 rounded-md border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-primary">
+                  <span class="material-symbols-outlined text-[20px]">chevron_left</span>
+                </button>
+                <button type="button" onclick="resetMonth()" class="px-3 py-1.5 rounded-md border border-outline-variant font-label text-label-md text-on-surface hover:bg-surface-container-low">Today</button>
+                <button type="button" onclick="changeMonth(1)" aria-label="Next month" class="w-9 h-9 rounded-md border border-outline-variant flex items-center justify-center text-on-surface-variant hover:bg-surface-container-low hover:text-primary">
+                  <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 gap-2 text-center font-label text-label-md text-on-surface-variant pb-1 border-b border-outline-variant">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+
+            <!-- Calendar Grid -->
+            <div id="calendar-days" class="grid grid-cols-7 gap-2"></div>
+          </div>
+
+          <!-- Daily Summary Panel -->
+          <aside class="xl:col-span-4 rounded-lg bg-surface-container-lowest border border-outline-variant shadow-sm p-6 flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-2 pb-4 border-b border-outline-variant">
+              <div>
+                <p class="text-label-md text-primary font-label">Daily Summary</p>
+                <h2 id="summary-date" class="font-headline text-headline-sm text-on-surface mt-0.5">Friday, Dec 4, 2026</h2>
+              </div>
+              <span id="summary-badge" class="px-2.5 py-1 rounded-full bg-soft-lavender text-primary font-mono text-mono-md tabular-nums">5/8</span>
+            </div>
+
+            <div class="flex items-center justify-between p-3.5 rounded-md bg-surface-container-low">
+              <span class="text-body-md text-on-surface-variant">Completion Rate</span>
+              <span id="summary-rate" class="font-headline text-headline-sm text-primary tabular-nums">63%</span>
+            </div>
+
+            <div id="summary-list" class="flex flex-col gap-2.5">
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+                <span class="text-body-md text-on-surface">Morning Workout</span>
+                <span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+                <span class="text-body-md text-on-surface">Read 20 Pages</span>
+                <span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+                <span class="text-body-md text-on-surface">Drink 3L Water</span>
+                <span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+                <span class="text-body-md text-on-surface">Meditation</span>
+                <span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+                <span class="text-body-md text-on-surface">Study Programming</span>
+                <span class="material-symbols-outlined text-[18px] text-success">check_circle</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+                <span class="text-body-md text-on-surface-variant">Sleep Before 11 PM</span>
+                <span class="material-symbols-outlined text-[18px] text-outline">radio_button_unchecked</span>
+              </div>
+              <div class="flex items-center justify-between py-2 border-b border-outline-variant/60">
+                <span class="text-body-md text-on-surface-variant">Journal 3 Gratitudes</span>
+                <span class="material-symbols-outlined text-[18px] text-outline">radio_button_unchecked</span>
+              </div>
+              <div class="flex items-center justify-between py-2">
+                <span class="text-body-md text-on-surface-variant">Zero Sugar After 6 PM</span>
+                <span class="material-symbols-outlined text-[18px] text-outline">radio_button_unchecked</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleDrawer(open) {
+      document.getElementById('mobile-drawer').classList.toggle('hidden', !open);
+    }
+
+    var months = [
+      { name: 'November 2026', offset: 6, days: 30, selected: 15 },
+      { name: 'December 2026', offset: 1, days: 31, selected: 4 },
+      { name: 'January 2027', offset: 4, days: 31, selected: 1 }
+    ];
+    var monthIdx = 1;
+
+    function changeMonth(delta) {
+      monthIdx = Math.max(0, Math.min(months.length - 1, monthIdx + delta));
+      renderCalendar();
+    }
+
+    function resetMonth() {
+      monthIdx = 1;
+      months[1].selected = 4;
+      renderCalendar();
+    }
+
+    function selectDay(day, doneCount) {
+      months[monthIdx].selected = day;
+      renderCalendar();
+      document.getElementById('summary-date').textContent = months[monthIdx].name.split(' ')[0] + ' ' + day + ', ' + months[monthIdx].name.split(' ')[1];
+      document.getElementById('summary-badge').textContent = doneCount + '/8';
+      document.getElementById('summary-rate').textContent = Math.round((doneCount / 8) * 100) + '%';
+    }
+
+    function renderCalendar() {
+      var m = months[monthIdx];
+      document.getElementById('month-label').textContent = m.name;
+      var grid = document.getElementById('calendar-days');
+      grid.innerHTML = '';
+
+      for (var e = 0; e < m.offset; e++) {
+        var blank = document.createElement('div');
+        blank.className = 'h-16 sm:h-20 rounded-md bg-surface-container-low/40';
+        grid.appendChild(blank);
+      }
+
+      for (var d = 1; d <= m.days; d++) {
+        var isSelected = d === m.selected;
+        var isFuture = (monthIdx === 1 && d > 4) || monthIdx === 2;
+        var doneCount = isFuture ? 0 : (d % 3 === 0 ? 6 : (d % 2 === 0 ? 8 : 5));
+        if (monthIdx === 1 && d === 4) doneCount = 5;
+
+        var cell = document.createElement('button');
+        cell.type = 'button';
+        cell.onclick = (function(dayNum, dc) {
+          return function() { selectDay(dayNum, dc); };
+        })(d, doneCount);
+
+        var baseCls = 'h-16 sm:h-20 p-2 rounded-md border flex flex-col items-start justify-between transition-colors duration-state-change ';
+        if (isSelected) {
+          baseCls += 'border-primary ring-2 ring-primary/30 bg-soft-lavender/50';
+        } else {
+          baseCls += 'border-outline-variant bg-surface-container-lowest hover:border-primary';
+        }
+        cell.className = baseCls;
+
+        var numSpan = '<span class="font-mono text-mono-md tabular-nums ' + (isSelected ? 'text-primary font-bold' : 'text-on-surface') + '">' + d + '</span>';
+        var indicator = '';
+        if (!isFuture) {
+          if (doneCount === 8) {
+            indicator = '<span class="w-full flex items-center justify-between"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span><span class="hidden sm:inline font-mono text-label-sm text-primary">8/8</span></span>';
+          } else {
+            indicator = '<span class="w-full flex items-center justify-between"><span class="w-2.5 h-2.5 rounded-full bg-lavender-tint border border-primary"></span><span class="hidden sm:inline font-mono text-label-sm text-on-surface-variant">' + doneCount + '/8</span></span>';
+          }
+        } else {
+          indicator = '<span class="w-2.5 h-2.5 rounded-full bg-surface-container-high"></span>';
+        }
+
+        cell.innerHTML = numSpan + indicator;
+        grid.appendChild(cell);
+      }
+    }
+
+    renderCalendar();
+  </script>
+
+
+</body></html>

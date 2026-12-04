@@ -1,0 +1,6 @@
+{
+  "name": "HabitFlow",
+  "description": "A clean, thoughtful habit tracking workspace for daily check-ins, streaks, calendar logs, and consistency analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

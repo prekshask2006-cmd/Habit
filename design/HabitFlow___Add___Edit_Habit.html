@@ -1,0 +1,284 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HabitFlow — Add / Edit Habit</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f7179d3cda27ee2f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-violet': '#7257E8',
+        'soft-off-white': '#F8F9FC',
+        'soft-lavender': '#F4EEFF',
+        'lavender-tint': '#E6DEFF',
+        'primary': '#593BCE',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#7257E8',
+        'on-primary-container': '#F9F3FF',
+        'secondary': '#605693',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#E6DEFF',
+        'on-secondary-container': '#312761',
+        'tertiary': '#854800',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFEEE2',
+        'on-tertiary-container': '#4C2700',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'success': '#006E2D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFAE6',
+        'on-success-container': '#002109',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#2F1500',
+        'background': '#F8F9FC',
+        'on-background': '#0B1C30',
+        'surface': '#F8F9FC',
+        'surface-dim': '#E2E8F4',
+        'surface-bright': '#FFFFFF',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F3F5FA',
+        'surface-container': '#ECEFF7',
+        'surface-container-high': '#E5E9F4',
+        'surface-container-highest': '#DCE2F0',
+        'on-surface': '#0B1C30',
+        'surface-variant': '#E6E0F3',
+        'on-surface-variant': '#484554',
+        'outline': '#797586',
+        'outline-variant': '#E2E5F0',
+        'inverse-surface': '#213145',
+        'inverse-on-surface': '#EAF1FF',
+        'inverse-primary': '#CABEFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Fragment Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex items-center justify-center p-4 sm:p-6 lg:p-8 bg-surface-dim/50">
+    <!-- Polished Centered Modal Form -->
+    <main class="w-full max-w-2xl rounded-xl bg-surface-container-lowest border border-outline-variant shadow-lg overflow-hidden">
+      <!-- Modal Header -->
+      <header class="px-6 py-5 border-b border-outline-variant flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-md bg-soft-lavender text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">add_task</span>
+          </div>
+          <div>
+            <h1 id="form-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add New Habit</h1>
+            <p class="text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Define your routine, schedule, and daily reminder.</p>
+          </div>
+        </div>
+        <a href="../dashboard/Dashboard.html" aria-label="Close modal" class="inline-flex items-center justify-center w-9 h-9 rounded-md text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </a>
+      </header>
+
+      <!-- Form Body -->
+      <form onsubmit="event.preventDefault(); window.location.href=&#39;../my-habits/MyHabits.html&#39;;" class="p-6 flex flex-col gap-5">
+        <!-- Habit Name -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+          <span class="text-label-md text-on-surface" data-design-text-token="label-md">Habit Name</span>
+          <input type="text" value="Evening Stretch" placeholder="e.g., Morning Workout" required class="w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20">
+        </label>
+
+        <!-- Description -->
+        <label class="flex flex-col gap-1.5">
+          <span class="text-label-md text-on-surface" data-design-text-token="label-md">Description</span>
+          <textarea rows="2" placeholder="Describe what success looks like for this habit..." class="w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary/20">15 minutes of mobility and lower-back stretching before bed.</textarea>
+        </label>
+
+        <!-- Category & Color Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <label class="flex flex-col gap-1.5">
+            <span class="text-label-md text-on-surface" data-design-text-token="label-md">Category</span>
+            <select class="w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option selected>Health &amp; Fitness</option>
+              <option>Mindfulness</option>
+              <option>Learning</option>
+              <option>Career &amp; Skills</option>
+              <option>Nutrition</option>
+              <option>Sleep</option>
+            </select>
+          </label>
+
+          <!-- Color Selection -->
+          <div class="flex flex-col gap-1.5">
+            <span class="text-label-md text-on-surface" data-design-text-token="label-md">Color Accent</span>
+            <div class="flex items-center gap-2.5 h-10">
+              <button type="button" onclick="selectSwatch(this)" aria-label="Deep Violet" class="swatch w-8 h-8 rounded-full bg-primary-container ring-2 ring-primary ring-offset-2"></button>
+              <button type="button" onclick="selectSwatch(this)" aria-label="Success Green" class="swatch w-8 h-8 rounded-full bg-success"></button>
+              <button type="button" onclick="selectSwatch(this)" aria-label="Warm Amber" class="swatch w-8 h-8 rounded-full bg-warning"></button>
+              <button type="button" onclick="selectSwatch(this)" aria-label="Indigo" class="swatch w-8 h-8 rounded-full bg-secondary"></button>
+              <button type="button" onclick="selectSwatch(this)" aria-label="Slate" class="swatch w-8 h-8 rounded-full bg-inverse-surface"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Icon Selection -->
+        <div class="flex flex-col gap-2">
+          <span class="text-label-md text-on-surface" data-design-text-token="label-md">Icon</span>
+          <div class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+            <button type="button" onclick="selectIcon(this)" aria-label="Fitness" class="icon-btn h-11 rounded-md bg-soft-lavender text-primary border-2 border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">fitness_center</span></button>
+            <button type="button" onclick="selectIcon(this)" aria-label="Reading" class="icon-btn h-11 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">menu_book</span></button>
+            <button type="button" onclick="selectIcon(this)" aria-label="Water" class="icon-btn h-11 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">water_drop</span></button>
+            <button type="button" onclick="selectIcon(this)" aria-label="Meditation" class="icon-btn h-11 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">self_improvement</span></button>
+            <button type="button" onclick="selectIcon(this)" aria-label="Coding" class="icon-btn h-11 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">code</span></button>
+            <button type="button" onclick="selectIcon(this)" aria-label="Sleep" class="icon-btn h-11 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">bedtime</span></button>
+            <button type="button" onclick="selectIcon(this)" aria-label="Journal" class="icon-btn h-11 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">edit_note</span></button>
+            <button type="button" onclick="selectIcon(this)" aria-label="Nutrition" class="icon-btn h-11 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">nutrition</span></button>
+          </div>
+        </div>
+
+        <!-- Frequency -->
+        <div class="flex flex-col gap-2">
+          <span class="text-label-md text-on-surface" data-design-text-token="label-md">Frequency</span>
+          <div class="grid grid-cols-3 gap-2 p-1 rounded-md bg-surface-container-low border border-outline-variant">
+            <button type="button" onclick="selectFreq(this)" class="freq-btn py-2 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg">Daily</button>
+            <button type="button" onclick="selectFreq(this)" class="freq-btn py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg">Weekly</button>
+            <button type="button" onclick="selectFreq(this)" class="freq-btn py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg">Custom</button>
+          </div>
+        </div>
+
+        <!-- Target Days -->
+        <div class="flex flex-col gap-2">
+          <span class="text-label-md text-on-surface" data-design-text-token="label-md">Target Days</span>
+          <div class="grid grid-cols-7 gap-2">
+            <button type="button" onclick="this.classList.toggle(&#39;bg-primary&#39;);this.classList.toggle(&#39;text-on-primary&#39;);this.classList.toggle(&#39;bg-surface-container-low&#39;);this.classList.toggle(&#39;text-on-surface-variant&#39;)" class="py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Mon</button>
+            <button type="button" onclick="this.classList.toggle(&#39;bg-primary&#39;);this.classList.toggle(&#39;text-on-primary&#39;);this.classList.toggle(&#39;bg-surface-container-low&#39;);this.classList.toggle(&#39;text-on-surface-variant&#39;)" class="py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Tue</button>
+            <button type="button" onclick="this.classList.toggle(&#39;bg-primary&#39;);this.classList.toggle(&#39;text-on-primary&#39;);this.classList.toggle(&#39;bg-surface-container-low&#39;);this.classList.toggle(&#39;text-on-surface-variant&#39;)" class="py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Wed</button>
+            <button type="button" onclick="this.classList.toggle(&#39;bg-primary&#39;);this.classList.toggle(&#39;text-on-primary&#39;);this.classList.toggle(&#39;bg-surface-container-low&#39;);this.classList.toggle(&#39;text-on-surface-variant&#39;)" class="py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Thu</button>
+            <button type="button" onclick="this.classList.toggle(&#39;bg-primary&#39;);this.classList.toggle(&#39;text-on-primary&#39;);this.classList.toggle(&#39;bg-surface-container-low&#39;);this.classList.toggle(&#39;text-on-surface-variant&#39;)" class="py-2 rounded-md bg-primary text-on-primary font-label text-label-md">Fri</button>
+            <button type="button" onclick="this.classList.toggle(&#39;bg-primary&#39;);this.classList.toggle(&#39;text-on-primary&#39;);this.classList.toggle(&#39;bg-surface-container-low&#39;);this.classList.toggle(&#39;text-on-surface-variant&#39;)" class="py-2 rounded-md bg-surface-container-low text-on-surface-variant font-label text-label-md">Sat</button>
+            <button type="button" onclick="this.classList.toggle(&#39;bg-primary&#39;);this.classList.toggle(&#39;text-on-primary&#39;);this.classList.toggle(&#39;bg-surface-container-low&#39;);this.classList.toggle(&#39;text-on-surface-variant&#39;)" class="py-2 rounded-md bg-surface-container-low text-on-surface-variant font-label text-label-md">Sun</button>
+          </div>
+        </div>
+
+        <!-- Optional Daily Reminder -->
+        <div class="p-4 rounded-md bg-surface-container-low border border-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[20px] text-primary">alarm</span>
+            <div>
+              <p class="font-title text-title-md text-on-surface">Daily Reminder</p>
+              <p class="text-body-sm text-on-surface-variant">Receive a gentle nudge at your preferred time.</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <input type="time" value="21:30" aria-label="Reminder time" class="px-3 py-1.5 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface">
+            <button type="button" role="switch" aria-checked="true" aria-label="Toggle daily reminder" onclick="toggleReminder(this)" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change">
+              <span class="pointer-events-none inline-block h-5 w-5 translate-x-5 rounded-full bg-surface-container-lowest shadow-sm transition-transform duration-state-change"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Actions Footer -->
+        <footer class="pt-4 border-t border-outline-variant flex items-center justify-end gap-3">
+          <a href="../dashboard/Dashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-4 py-2.5 rounded-md bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Save Habit</span>
+          </button>
+        </footer>
+      </form>
+    </main>
+  </div>
+
+  <script>
+    function selectSwatch(el) {
+      document.querySelectorAll('.swatch').forEach(function(s) {
+        s.classList.remove('ring-2', 'ring-primary', 'ring-offset-2');
+      });
+      el.classList.add('ring-2', 'ring-primary', 'ring-offset-2');
+    }
+    function selectIcon(el) {
+      document.querySelectorAll('.icon-btn').forEach(function(b) {
+        b.className = 'icon-btn h-11 rounded-md bg-surface-container-low text-on-surface-variant border border-outline-variant hover:border-primary flex items-center justify-center';
+      });
+      el.className = 'icon-btn h-11 rounded-md bg-soft-lavender text-primary border-2 border-primary flex items-center justify-center';
+    }
+    function selectFreq(el) {
+      document.querySelectorAll('.freq-btn').forEach(function(b) {
+        b.className = 'freq-btn py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-lg';
+      });
+      el.className = 'freq-btn py-2 rounded-sm bg-surface-container-lowest text-primary shadow-sm font-label text-label-lg';
+    }
+    function toggleReminder(btn) {
+      var on = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', on ? 'false' : 'true');
+      btn.classList.toggle('bg-primary', !on);
+      btn.classList.toggle('bg-surface-container-highest', on);
+      var thumb = btn.querySelector('span');
+      thumb.classList.toggle('translate-x-5', !on);
+      thumb.classList.toggle('translate-x-0', on);
+    }
+  </script>
+
+
+</body></html>
